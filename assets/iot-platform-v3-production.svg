@@ -1,0 +1,104 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="background" x1="100" y1="50" x2="1500" y2="850" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#EEF2F7"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#64748B"/>
+    </marker>
+    <style>
+      .title { font: 700 38px Inter, Arial, sans-serif; fill: #0F172A; }
+      .subtitle { font: 400 18px Inter, Arial, sans-serif; fill: #64748B; }
+      .block-title { font: 700 23px Inter, Arial, sans-serif; fill: #FFFFFF; }
+      .block-note { font: 400 14px Inter, Arial, sans-serif; fill: #FFFFFF; opacity: .84; }
+      .item-title { font: 600 17px Inter, Arial, sans-serif; fill: #1E293B; }
+      .item-note { font: 400 14px Inter, Arial, sans-serif; fill: #64748B; }
+      .connector { font: 600 13px Inter, Arial, sans-serif; fill: #64748B; letter-spacing: .5px; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" rx="28" fill="url(#background)"/>
+
+  <text x="800" y="82" text-anchor="middle" class="title">TỔNG QUAN IOT PLATFORM V3</text>
+  <text x="800" y="116" text-anchor="middle" class="subtitle">Core và Infra là hai nền tảng ngang hàng · Smart Home là hệ thống vệ tinh</text>
+
+  <!-- Smart Home -->
+  <g filter="url(#shadow)">
+    <rect x="90" y="210" width="420" height="520" rx="24" fill="#FFFFFF"/>
+    <path d="M114 210H486C499.255 210 510 220.745 510 234V318H90V234C90 220.745 100.745 210 114 210Z" fill="#16A085"/>
+    <text x="126" y="258" class="block-title">SMART HOME</text>
+    <text x="126" y="286" class="block-note">Hệ thống vệ tinh</text>
+
+    <rect x="122" y="354" width="356" height="66" rx="14" fill="#F0FDFA"/>
+    <circle cx="152" cy="387" r="8" fill="#16A085"/>
+    <text x="174" y="393" class="item-title">Quản lý tầng và phòng</text>
+
+    <rect x="122" y="438" width="356" height="66" rx="14" fill="#F0FDFA"/>
+    <circle cx="152" cy="471" r="8" fill="#16A085"/>
+    <text x="174" y="477" class="item-title">Thiết bị theo tầng</text>
+
+    <rect x="122" y="522" width="356" height="66" rx="14" fill="#F0FDFA"/>
+    <circle cx="152" cy="555" r="8" fill="#16A085"/>
+    <text x="174" y="561" class="item-title">Automation theo nhà</text>
+
+    <rect x="122" y="606" width="356" height="66" rx="14" fill="#F0FDFA"/>
+    <circle cx="152" cy="639" r="8" fill="#16A085"/>
+    <text x="174" y="645" class="item-title">Gateway theo nhà</text>
+  </g>
+
+  <!-- Core -->
+  <g filter="url(#shadow)">
+    <rect x="590" y="210" width="420" height="520" rx="24" fill="#FFFFFF"/>
+    <path d="M614 210H986C999.255 210 1010 220.745 1010 234V318H590V234C590 220.745 600.745 210 614 210Z" fill="#2563EB"/>
+    <text x="626" y="258" class="block-title">CORE PLATFORM</text>
+    <text x="626" y="286" class="block-note">Năng lực IoT dùng chung</text>
+
+    <rect x="622" y="354" width="356" height="72" rx="14" fill="#EFF6FF"/>
+    <circle cx="652" cy="390" r="8" fill="#2563EB"/>
+    <text x="674" y="396" class="item-title">Gateway Management</text>
+
+    <rect x="622" y="444" width="356" height="72" rx="14" fill="#EFF6FF"/>
+    <circle cx="652" cy="480" r="8" fill="#2563EB"/>
+    <text x="674" y="486" class="item-title">Device Management</text>
+
+    <rect x="622" y="534" width="356" height="138" rx="14" fill="#EFF6FF"/>
+    <circle cx="652" cy="570" r="8" fill="#2563EB"/>
+    <text x="674" y="576" class="item-title">Automation</text>
+    <text x="674" y="610" class="item-note">Rule · Scene · Scheduler · Group</text>
+  </g>
+
+  <!-- Infra -->
+  <g filter="url(#shadow)">
+    <rect x="1090" y="210" width="420" height="520" rx="24" fill="#FFFFFF"/>
+    <path d="M1114 210H1486C1499.25 210 1510 220.745 1510 234V318H1090V234C1090 220.745 1100.75 210 1114 210Z" fill="#7C3AED"/>
+    <text x="1126" y="258" class="block-title">INFRA PLATFORM</text>
+    <text x="1126" y="286" class="block-note">Nền tảng dùng chung</text>
+
+    <rect x="1122" y="382" width="356" height="94" rx="14" fill="#F5F3FF"/>
+    <circle cx="1152" cy="429" r="8" fill="#7C3AED"/>
+    <text x="1174" y="435" class="item-title">Logging</text>
+
+    <rect x="1122" y="500" width="356" height="94" rx="14" fill="#F5F3FF"/>
+    <circle cx="1152" cy="547" r="8" fill="#7C3AED"/>
+    <text x="1174" y="553" class="item-title">History</text>
+  </g>
+
+  <!-- Relationships -->
+  <path d="M510 456H590" stroke="#64748B" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect x="520" y="420" width="60" height="25" rx="12.5" fill="#FFFFFF"/>
+  <text x="550" y="438" text-anchor="middle" class="connector">KẾT NỐI</text>
+
+  <path d="M1010 456H1090" stroke="#64748B" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="1020" y="420" width="60" height="25" rx="12.5" fill="#FFFFFF"/>
+  <text x="1050" y="438" text-anchor="middle" class="connector">DỮ LIỆU</text>
+
+  <path d="M300 730V782C300 798.569 313.431 812 330 812H1270C1286.57 812 1300 798.569 1300 782V730" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+  <rect x="696" y="788" width="208" height="32" rx="16" fill="#FFFFFF"/>
+  <text x="800" y="809" text-anchor="middle" class="connector">LOGGING &amp; HISTORY</text>
+
+  <text x="800" y="864" text-anchor="middle" class="item-note">Architecture Overview · Draft</text>
+</svg>
