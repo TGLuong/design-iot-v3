@@ -8,25 +8,64 @@ IoT Platform v3 hiện được định hướng gồm ba phần:
 
 - **Core Platform**: quản lý các thành phần IoT dùng chung.
 - **Infra Platform**: xử lý logging và history cho hệ thống.
-- **Hệ thống vệ tinh**: cung cấp nghiệp vụ cụ thể; hệ thống đầu tiên là Smart Home.
+- **Application**: các hệ thống sử dụng IoT Platform, ví dụ Smart Home, Smart Building và Smart School.
 
 ```mermaid
 flowchart LR
     INFRA["Infra Platform<br/>Logging<br/>History"]
 
-    CORE["Core Platform<br/>Gateway<br/>Device<br/>Automation"]
+    CORE["Core Platform<br/>Application<br/>Gateway<br/>Device<br/>Automation"]
 
-    SMARTHOME["Smart Home<br/>Tầng / Phòng<br/>Thiết bị theo tầng<br/>Automation theo nhà<br/>Gateway theo nhà"]
+    subgraph APPS[Applications]
+        SMARTHOME["Smart Home"]
+        SMARTBUILDING["Smart Building"]
+        SMARTSCHOOL["Smart School"]
+    end
 
     SMARTHOME <--> CORE
+    SMARTBUILDING <--> CORE
+    SMARTSCHOOL <--> CORE
     CORE --> INFRA
     SMARTHOME --> INFRA
+    SMARTBUILDING --> INFRA
+    SMARTSCHOOL --> INFRA
 ```
 
-## 2. Core Platform
+## 2. Application và quyền sở hữu dữ liệu
+
+`Application` là định danh của một hệ thống sử dụng IoT Platform, ví dụ:
+
+- Smart Home.
+- Smart Building.
+- Smart School.
+
+Mỗi Application được lưu với các thông tin cơ bản:
+
+```text
+Application
+├── id
+└── key
+```
+
+Khi một Application tạo Gateway, Device hoặc Automation, entity đó cần lưu `applicationId` để xác định Application đã tạo ra nó.
+
+```text
+Gateway / Device / Automation
+├── id
+└── applicationId
+```
+
+Quy tắc quyền sở hữu:
+
+> Entity được tạo bởi Application nào thì chỉ Application đó có quyền sửa hoặc xóa entity.
+
+Quyền đọc hoặc chia sẻ dữ liệu giữa các Application chưa được xác định trong draft này.
+
+## 3. Core Platform
 
 Core Platform bao gồm:
 
+- Quản lý Application.
 - Quản lý Gateway.
 - Quản lý Device.
 - Quản lý Automation, gồm:
@@ -35,14 +74,14 @@ Core Platform bao gồm:
   - Scheduler.
   - Group.
 
-## 3. Infra Platform
+## 4. Infra Platform
 
 Infra Platform đứng ngang hàng với Core Platform và bao gồm:
 
 - Logging.
 - History.
 
-## 4. Hệ thống vệ tinh — Smart Home
+## 5. Application — Smart Home
 
 Smart Home bao gồm:
 
