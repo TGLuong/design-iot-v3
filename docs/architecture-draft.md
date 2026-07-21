@@ -4,9 +4,10 @@
 
 ## 1. Tổng quan
 
-IoT Platform v3 hiện được định hướng gồm ba phần:
+IoT Platform v3 hiện được định hướng gồm bốn phần:
 
-- **Core Platform**: quản lý các thành phần IoT dùng chung.
+- **Core Platform**: quản lý các thành phần IoT dùng chung và là nơi lưu trữ tập trung các cấu hình của hệ thống.
+- **Gateway**: đóng vai trò là lớp Edge, giao tiếp với Core và Smart Home để điều khiển thiết bị và thực thi Automation tại chỗ.
 - **Infra Platform**: xử lý logging và history cho hệ thống.
 - **Application**: các hệ thống sử dụng IoT Platform, ví dụ Smart Home, Smart Building và Smart School.
 
@@ -16,13 +17,16 @@ flowchart LR
 
     CORE["Core Platform<br/>Application<br/>Gateway<br/>Device<br/>Automation"]
 
+    GATEWAY["Edge Gateway<br/>Device Control<br/>Automation Execution"]
+
     subgraph APPS[Applications]
         SMARTHOME["Smart Home"]
         SMARTBUILDING["Smart Building"]
         SMARTSCHOOL["Smart School"]
     end
 
-    SMARTHOME <--> CORE
+    SMARTHOME <--> GATEWAY
+    GATEWAY <--> CORE
     SMARTBUILDING <--> CORE
     SMARTSCHOOL <--> CORE
     CORE --> INFRA
@@ -73,6 +77,17 @@ Core Platform bao gồm:
   - Scene.
   - Scheduler.
   - Group.
+
+### 3.1. Tương tác giữa Core, Gateway và HC
+
+Core là nơi lưu trữ tập trung các cấu hình của hệ thống, bao gồm cấu hình Gateway, Device và Automation. Gateway giao tiếp với cả Core và Smart Home, đồng thời đóng vai trò là lớp Edge để điều khiển thiết bị và thực thi Automation tại chỗ.
+
+Các trách nhiệm chính của Gateway gồm:
+
+- Nhận cấu hình thiết bị và Automation từ Core.
+- Điều khiển thiết bị tại Smart Home.
+- Thực thi Automation tại Edge.
+- Chuyển tiếp thông tin hai chiều giữa Core và Smart Home; ví dụ, khi một thiết bị được thêm tại Smart Home, Gateway gửi thông tin thiết bị lên Core để lưu trữ và quản lý.
 
 ## 4. Infra Platform
 
